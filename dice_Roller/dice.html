@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dice.css">
+  <title>Document</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Dice Roller</h1>
+    <div class="input_field">
+      <label for="dice_inputs">#of dice:</label>
+      <input type="number" id="dice_inputs" value="1" min="1">
+      <button onclick="diceRoller()" id="btn">Roll Me</button>
+    </div>
+    <div id="display_num"></div>
+    <div id="display_img"></div>
+  </div>
+  <script src="dice.js"></script>
+</body>
+</html>

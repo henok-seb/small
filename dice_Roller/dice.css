@@ -1,0 +1,35 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: aqua;
+    width: 60%;
+}
+#dice_inputs{
+    text-align: center;
+    width:40%;
+    font-size: 2em;
+}
+.input_field{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+#display_img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+    gap: 10px;
+}
+#display_img img{
+    width: 50px;
+}

@@ -1,12 +1,60 @@
 body{
-    font-family: Arial, Helvetica, sans-serif;
-}
-#input{
-    display: block;
-    margin-bottom: 10px;
-}
-.container{
     display: flex;
     justify-content: center;
     align-items: center;
+    height: 100vh;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(170, 152, 249);
+    
+    padding: 15px 0;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.559);
+}
+.inputs_part{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#myInput{
+    text-align: center;
+    font-size: 2em;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    max-width: 30%;
+    border-radius: 10px;
+    border: none;
+}
+.wrap{
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+#display{
+    margin-top: -10px;
+}
+button{
+    padding: 10px;
+    border: none;
+    background-color: rgb(246, 98, 7);
+    color: blace;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border-radius: 10px;
+    margin: 5px;
+}
+#display_img img{
+    margin-top: 7px;
+    width: 50px;
+    
+}
+#display_img{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }

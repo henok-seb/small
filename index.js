@@ -212,13 +212,10 @@ function passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeL
 }
 
 
-
-
-const passwordLength=document.getElementById("inputs").value;
-const display=document.getElementById("display")
+const passwordLength=10;
 const includeSymbol=true;
 const includeUppercase=true;
 const includeLowercase=true;
 const includeNumber=true;
 let passowrd =passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeLowercase,includeNumber);
-display.textContent=`the password is ${passowrd}`
+console.log(passowrd);

@@ -161,27 +161,7 @@ function convert(){
     Images.innerHTML=image.join('');
 }*/
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/*
 function diceRoller(){
     const inputDice=document.getElementById("dice_inputs").value;
     const Number=document.getElementById("display_num");
@@ -198,20 +178,47 @@ function diceRoller(){
     Image.innerHTML=images.join(" ");
 }
 
+*/
 
 
 
 
+function passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeLowercase,includeNumber){
+    const symbols="!@#$%^&*(_+)";
+    const numbers="1234567890";
+    const uppercase="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowercase="abcdefghijklmnopqrstuvwxyz";
+
+    let allowedChars="";
+    let password="";
+
+    allowedChars += includeSymbol?symbols:" ";
+    allowedChars += includeLowercase?lowercase:" ";
+    allowedChars += includeUppercase?uppercase:" ";
+    allowedChars += includeNumber?numbers:" ";
+    
+    if(passwordLength<=0){
+        return `(your password length is must be atleast 1)`;
+    }
+    if(allowedChars.length===0){
+        return`(atleast one chars is must be allowed)`;
+    }
+
+    for(let i=0;i<passwordLength;i++){
+        const randomIndex=Math.floor(Math.random()*allowedChars.length);
+        password += allowedChars[randomIndex];
+    }
+    return password;
+}
 
 
 
 
-
-
-
-
-
-
-
-
-
+const passwordLength=document.getElementById("inputs").value;
+const display=document.getElementById("display")
+const includeSymbol=true;
+const includeUppercase=true;
+const includeLowercase=true;
+const includeNumber=true;
+let passowrd =passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeLowercase,includeNumber);
+display.textContent=`the password is ${passowrd}`

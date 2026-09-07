@@ -180,7 +180,7 @@ function diceRoller(){
 
 */
 
-
+/*
 
 
 function passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeLowercase,includeNumber){
@@ -218,4 +218,5 @@ const includeUppercase=true;
 const includeLowercase=true;
 const includeNumber=true;
 let passowrd =passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeLowercase,includeNumber);
-console.log(passowrd);
+console.log(passowrd);*/
+

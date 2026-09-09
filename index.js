@@ -220,3 +220,29 @@ const includeNumber=true;
 let passowrd =passwordGenrator(passwordLength,includeSymbol,includeUppercase,includeLowercase,includeNumber);
 console.log(passowrd);*/
 
+const inputs=document.getElementById("input");
+const list=document.getElementById("lists");
+
+function addTask(){
+    if(inputs.value===""){
+       alert("please enter something")
+    }
+
+    else{
+        let li=document.createElement("li");
+        li.innerHTML=inputs.value;
+        list.appendChild(li);
+        let span=document.createElement("span");
+        span.innerHTML="\u00d7";
+        li.appendChild(span);
+    }
+    inputs.value="";
+}
+list.addEventListener("click",function(e){
+    if(e.target.tagName==="LI"){
+        e.target.classList.toggle("checked");
+    }
+    else if(e.target.tagName==="SPAN"){
+        e.target.parentElement.remove();
+    }
+},false)

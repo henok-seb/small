@@ -1,0 +1,83 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,blue,pink);
+    background-size:cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    background-color: white;
+    width: 60%;
+    padding: 2em;
+    margin: 20px;
+    border-radius: 15px;
+    box-shadow: 5px 2px 30px rgba(0, 0, 0, 0.414);
+}
+.head{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+.inputs{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(128, 128, 128, 0.314);
+    width: 100%;
+    gap: 20px;
+    border-radius: 15px;
+}
+.inputs input{
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: 0 0 0 30px;
+}
+.inputs button{
+    padding:8px 24px;
+    border: none;
+    border-radius: 15px;
+    background-color: blue;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+#lists{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+#lists li{
+    list-style-type: none;
+    margin: 0px 20px;
+    cursor: pointer;
+}
+.checked{
+    text-decoration: line-through;
+    color: gray;
+    cursor: pointer;
+}
+span{
+    margin-left: 43px;
+    cursor: pointer;
+}

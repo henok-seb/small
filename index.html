@@ -1,24 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>todo practice</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="head">
-            <h1>Todo list</h1>
-        </div>
-        <div class="inputs">
-            <input type="text" id="input" placeholder="add your text here">
-            <button onclick="addTask()">Add</button>
-        </div>
-        <ul id="lists">
-            
-        </ul>
-    </div>
-    <script src="index.js"></script>
+  <main class="app">
+
+    <!-- Header: title, live summary, theme link toggle -->
+    <header class="app__head">
+      <div>
+        <h1>Taskboard</h1>
+        <p id="summary" class="muted"></p>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">◐</button>
+    </header>
+
+    <!-- Composer: add a new task -->
+    <form id="task-form" class="composer" autocomplete="off">
+      <input id="task-input" type="text" placeholder="What needs doing?" maxlength="120" required aria-label="Task title">
+      <select id="priority-input" aria-label="Priority">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <input id="due-input" type="date" aria-label="Due date">
+      <button class="btn" type="submit">Add task</button>
+    </form>
+
+    <!-- Toolbar: search, filter, sort -->
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="chip" data-filter="done" aria-pressed="false">Done</button>
+      </div>
+      <select id="sort" aria-label="Sort tasks">
+        <option value="created">Newest first</option>
+        <option value="priority">By priority</option>
+        <option value="due">By due date</option>
+      </select>
+    </section>
+
+    <!-- The list is empty in HTML: JavaScript fills it -->
+    <ul id="task-list" class="tasks"></ul>
+    <p id="empty" class="empty" hidden></p>
+
+    <footer class="app__foot">
+      <span id="count" class="muted"></span>
+      <button id="clear-done" class="link-btn" type="button">Clear completed</button>
+    </footer>
+
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>

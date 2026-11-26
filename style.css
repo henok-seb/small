@@ -1,83 +1,171 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+/* ---------- 1. Design tokens (CSS variables) ----------
+   Every color lives here, so changing the theme = changing variables. */
+:root {
+  --bg: #edf0f6;
+  --surface: #ffffff;
+  --ink: #16202e;
+  --muted: #667085;
+  --line: #dde2ec;
+  --accent: #2f5bea;
+  --accent-ink: #ffffff;
+  --high: #d6336c;
+  --medium: #d98f00;
+  --low: #1f9d6b;
+  --radius: 12px;
+  color-scheme: light;
 }
-body{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg,blue,pink);
-    background-size:cover;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
+
+/* Dark theme: JS sets data-theme="dark" on <html> */
+[data-theme="dark"] {
+  --bg: #0f1420;
+  --surface: #181f2e;
+  --ink: #e8ecf4;
+  --muted: #8c97ab;
+  --line: #2a3347;
+  --accent: #6d8dff;
+  --accent-ink: #0f1420;
+  color-scheme: dark;
 }
-.container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 20px;
-    background-color: white;
-    width: 60%;
-    padding: 2em;
-    margin: 20px;
-    border-radius: 15px;
-    box-shadow: 5px 2px 30px rgba(0, 0, 0, 0.414);
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
 }
-.head{
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;
-    font-weight: bold;
-    font-size: 1.2em;
+
+h1 { margin: 0; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
+.muted { color: var(--muted); margin: 0; font-size: 0.9rem; }
+
+/* Shared look for every form control */
+input, select, button { font: inherit; color: inherit; }
+input[type="text"], input[type="search"], input[type="date"], select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
 }
-.inputs{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgba(128, 128, 128, 0.314);
-    width: 100%;
-    gap: 20px;
-    border-radius: 15px;
+
+/* Visible keyboard focus (accessibility) */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 3. Layout ---------- */
+.app { max-width: 720px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+
+.app__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
 }
-.inputs input{
-    width: 100%;
-    border: none;
-    outline: none;
-    background-color: transparent;
-    padding: 0 0 0 30px;
+
+.composer { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.composer input[type="text"] { flex: 1 1 220px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+.toolbar input[type="search"] { flex: 1 1 160px; }
+
+.filters { display: flex; gap: 0.25rem; }
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
 }
-.inputs button{
-    padding:8px 24px;
-    border: none;
-    border-radius: 15px;
-    background-color: blue;
-    color: white;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: bold;
-    cursor: pointer;
+.btn:hover { filter: brightness(1.08); }
+
+.chip {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  color: var(--muted);
 }
-#lists{
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
+.chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 2.4rem;
+  height: 2.4rem;
+  cursor: pointer;
 }
-#lists li{
-    list-style-type: none;
-    margin: 0px 20px;
-    cursor: pointer;
+
+.link-btn {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
 }
-.checked{
-    text-decoration: line-through;
-    color: gray;
-    cursor: pointer;
+.link-btn:disabled { color: var(--muted); cursor: not-allowed; opacity: 0.6; }
+
+/* ---------- 5. Task list ---------- */
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+
+.task {
+  --p: var(--medium);                 /* default priority color */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--p);    /* the colored edge = priority */
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
 }
-span{
-    margin-left: 43px;
-    cursor: pointer;
+.task.priority-high { --p: var(--high); }
+.task.priority-low  { --p: var(--low); }
+
+.task__check { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); cursor: pointer; }
+
+.task__body { flex: 1; min-width: 0; }
+.task__title { margin: 0; overflow-wrap: anywhere; cursor: text; }
+.task.is-done .task__title { text-decoration: line-through; color: var(--muted); }
+
+.task__edit { width: 100%; padding: 0.3rem 0.5rem; }
+
+.task__meta { display: flex; gap: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+.task__meta .overdue { color: var(--high); font-weight: 600; }
+
+.task__actions { display: flex; gap: 0.25rem; }
+.task__actions button {
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.task__actions button:hover { background: var(--bg); color: var(--ink); }
+
+/* ---------- 6. Empty state + footer ---------- */
+.empty { text-align: center; color: var(--muted); padding: 2.5rem 1rem; }
+
+.app__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* ---------- 7. Small screens + reduced motion ---------- */
+@media (max-width: 520px) {
+  .composer .btn { flex: 1 1 100%; }
+  .task__actions { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .chip, .task__actions button { transition: background 0.15s, filter 0.15s; }
 }
